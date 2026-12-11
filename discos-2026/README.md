@@ -8,3 +8,7 @@ Filtra por artista/disco/sello, estilo, ámbito (España, Latinoamérica, Intern
 
 Datos recopilados el 11 de diciembre de 2026. Varias listas solo se pudieron leer en parte; las fechas sin verificar aparecen como tales.
 Consenso: cada aparición suma 1 punto + hasta 1 más según el puesto relativo en la lista.
+
+## Album of the Year por estilo
+
+`aoty.js` define `window.AOTY`: para 16 estilos, los discos de 2026 con mejor nota media de la crítica (`c`) y de los usuarios (`us`) en albumoftheyear.org, a 11 de diciembre de 2026. Cada fila: `a` artista, `t` título, `sc` nota 0–100 (o null), `r` nº de reseñas o votos, `p` puesto en la página de AOTY, `x` nota. La app muestra estas notas en la sección «Lo más valorado por estilo», en las fichas de los discos que coinciden y en el orden «Nota en Album of the Year». No suman en la puntuación de consenso.

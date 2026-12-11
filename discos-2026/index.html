@@ -84,6 +84,22 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .ap p{margin:10px 0 0;font-size:15px}
 .more{display:block;margin:16px auto 0;border:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 22px;min-height:44px;font-weight:700;cursor:pointer}
 .empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border-radius:10px}
+.aoty{border-top:1px solid var(--line)}
+.aoty h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.aoty .lead{margin:0;color:var(--mute);max-width:70ch}
+.acols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;margin-top:22px}
+.acols h3{font-size:19px;margin-bottom:10px}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alist li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.alist .sc{font:22px/1 "Archivo Black",sans-serif;text-align:center;border-radius:8px;padding:10px 0;background:var(--chip)}
+.alist .sc.hi{background:var(--red);color:var(--on)}
+.alist .sc.na{font-size:15px;color:var(--mute)}
+.alist b{display:block;font-size:17px;line-height:1.2}
+.alist small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.alist button{border:1px solid var(--line);background:var(--bg);color:var(--blue);border-radius:6px;padding:6px 10px;min-height:40px;cursor:pointer;font-size:14px;white-space:nowrap}
+.alist .none{display:block;grid-template-columns:none;color:var(--mute)}
+#anote{margin:16px 0 0;color:var(--mute);font-size:15px}
+#anote a{color:var(--blue)}
 .src{background:var(--card)}
 .src h2,.how h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
 .scroll{overflow-x:auto}
@@ -92,11 +108,11 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);verti
 th{font-size:14px;color:var(--mute);font-weight:600}
 td.n{text-align:right;white-space:nowrap}
 .src button{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;padding:0;font-size:15px;text-align:left}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .how h3{font-size:19px;margin-bottom:6px}
 .how p{margin:0;color:var(--mute)}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctrl>div:first-child{grid-column:1/-1}.dates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dates>div:first-child{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.res summary{grid-template-columns:40px minmax(0,1fr)}.pts{grid-column:2;text-align:left}.pts b{display:inline;margin-right:6px}.ap{padding-left:16px}.months{height:100px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctrl>div:first-child{grid-column:1/-1}.dates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dates>div:first-child{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr)}.acols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.res summary{grid-template-columns:40px minmax(0,1fr)}.pts{grid-column:2;text-align:left}.pts b{display:inline;margin-right:6px}.ap{padding-left:16px}.alist li{grid-template-columns:48px minmax(0,1fr)}.alist li button{grid-column:2;justify-self:start}.months{height:100px}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.months i{transition:height .3s}}
 </style>
@@ -124,7 +140,7 @@ td.n{text-align:right;white-space:nowrap}
    <div><label for="q">Artista, disco o sello</label><input type="search" id="q" placeholder="Ej.: Herlop, Lost Weekend, 4AD" autocomplete="off"></div>
    <div><label for="amb">Ámbito</label><select id="amb"><option value="">Todos</option><option>España</option><option>Latinoamérica</option><option>Internacional</option></select></div>
    <div><label for="med">Medio</label><select id="med"></select></div>
-   <div><label for="ord">Ordenar por</label><select id="ord"><option value="pts">Consenso</option><option value="n">Nº de listas</option><option value="fa">Fecha (antiguos primero)</option><option value="fd">Fecha (recientes primero)</option><option value="az">Artista A–Z</option></select></div>
+   <div><label for="ord">Ordenar por</label><select id="ord"><option value="pts">Consenso</option><option value="n">Nº de listas</option><option value="fa">Fecha (antiguos primero)</option><option value="fd">Fecha (recientes primero)</option><option value="az">Artista A–Z</option><option value="aoty">Nota en Album of the Year</option></select></div>
   </div>
   <div class="chips" id="gen" role="group" aria-label="Estilos"></div>
   <div class="dates">
@@ -147,6 +163,19 @@ td.n{text-align:right;white-space:nowrap}
  </div>
 </main>
 
+<section class="band aoty" aria-labelledby="ah">
+ <div class="wrap">
+  <h2 id="ah">Lo más valorado por estilo</h2>
+  <p class="lead">Nota media de reseñas (0–100) en Album of the Year, a 11 de diciembre de 2026. Mide otra cosa que el consenso de listas: cuánto gustó un disco a quien lo reseñó, no cuántas listas lo eligen. Las notas con menos de 5 reseñas se marcan y van al final porque pesan poco.</p>
+  <div class="chips" id="aest" role="group" aria-label="Estilo"></div>
+  <div class="acols">
+   <div><h3>Crítica</h3><ol class="alist" id="acr"></ol></div>
+   <div><h3>Usuarios</h3><ol class="alist" id="aus"></ol></div>
+  </div>
+  <p id="anote"></p>
+ </div>
+</section>
+
 <section class="band src" aria-labelledby="sh">
  <div class="wrap">
   <h2 id="sh">Las listas analizadas</h2>
@@ -159,11 +188,13 @@ td.n{text-align:right;white-space:nowrap}
  <div class="wrap how">
   <div><h3>De dónde salen los datos</h3><p>Listas publicadas entre noviembre y el 11 de diciembre de 2026, leídas en las webs de los medios y en sus copias en agregadores (yearendlists.com, OndaRock, Album of the Year). También entran rankings personales de creadores de YouTube, marcados como «Influencer»: cuentan en la puntuación igual que un medio. Varias listas solo se han podido leer en parte: aquí está lo confirmado, no la lista entera.</p></div>
   <div><h3>Fechas de publicación</h3><p>Las fechas marcadas como verificadas salen de sellos, tiendas o reseñas. Si una fuente daba otra fecha, se indica en la ficha. Las demás aparecen como «fecha sin verificar», sin inventar un día.</p></div>
+  <div><h3>Album of the Year</h3><p>Las notas por estilo salen de las páginas de crítica y usuarios de albumoftheyear.org, leídas en extractos de búsqueda porque la web no se pudo abrir directamente. Algunas notas no aparecían («s/n») y en hip hop no se obtuvo un ranking fiable. No suman en la puntuación de consenso.</p></div>
   <div><h3>Lo que falta</h3><p>Aún no estaban publicadas o en abierto las listas anuales de Rockdelux, Jenesaispop (Anuario), Muzikalia, Efe Eme, The Guardian, NME (anunciada para el 18 de diciembre), Clash, DIY, Under the Radar, OndaRock ni Rolling Stone Australia. Entre los creadores, Anthony Fantano (The Needle Drop) suele publicar su top 50 a finales de diciembre. Algunos discos citados sin título (Rolling Stones, Jack White, Mastodon, Panda Bear & Sonic Boom…) no se incluyen.</p></div>
  </div>
 </section>
 
 <script src="data.js"></script>
+<script src="aoty.js"></script>
 <script>
 {
 const F=window.FUENTES||[],D=window.DISCOS||[];
@@ -185,6 +216,11 @@ D.forEach((d,i)=>{
  d.key=norm(`${d.a} ${d.t} ${d.l}`);
  d.mk=d.d?(d.d.startsWith("2025")?"2025":d.d.slice(5,7)):"x";
 });
+const A=window.AOTY||[];
+const nk=(x,y)=>norm(x+" "+y).replace(/[^a-z0-9]/g,"");
+const DK=Object.fromEntries(D.map(d=>[nk(d.a,d.t),d]));
+A.forEach(e=>e.c.forEach(r=>{const d=DK[nk(r.a,r.t)];if(d&&r.sc!=null&&d.sc==null){d.sc=r.sc;d.rv=r.r}}));
+const aw=d=>d.sc==null?-1:d.rv!=null&&d.rv<5?d.sc-100:d.sc;
 const rank=[...D].sort((a,b)=>b.pts-a.pts||b.ap.length-a.ap.length);
 rank.forEach((d,i)=>d.rank=i+1);
 
@@ -249,13 +285,13 @@ function render(openIdx){
  $("months").innerHTML=keys.map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${S.mes.includes(k)}" aria-label="${l}: ${cnt[k]} discos"><b>${cnt[k]||""}</b><i style="height:${cnt[k]/mx*70}%"></i><span>${l}</span></button>`).join("");
  // resultados
  let r=base.filter(d=>!S.mes.length||S.mes.includes(d.mk));
- const by={pts:(a,b)=>b.pts-a.pts,n:(a,b)=>b.ap.length-a.ap.length||b.pts-a.pts,fa:(a,b)=>(a.d||"9")<(b.d||"9")?-1:(a.d||"9")>(b.d||"9")?1:b.pts-a.pts,fd:(a,b)=>(b.d||"0")<(a.d||"0")?-1:(b.d||"0")>(a.d||"0")?1:b.pts-a.pts,az:(a,b)=>a.a.localeCompare(b.a,"es")};
+ const by={pts:(a,b)=>b.pts-a.pts,n:(a,b)=>b.ap.length-a.ap.length||b.pts-a.pts,fa:(a,b)=>(a.d||"9")<(b.d||"9")?-1:(a.d||"9")>(b.d||"9")?1:b.pts-a.pts,fd:(a,b)=>(b.d||"0")<(a.d||"0")?-1:(b.d||"0")>(a.d||"0")?1:b.pts-a.pts,az:(a,b)=>a.a.localeCompare(b.a,"es"),aoty:(a,b)=>aw(b)-aw(a)||b.pts-a.pts};
  if(S.med&&S.ord==="pts"){const p=d=>(d.ap.find(x=>x[0]===S.med)[1])??999;r.sort((a,b)=>p(a)-p(b)||b.pts-a.pts)}else r.sort(by[S.ord]);
  $("count").textContent=r.length===1?"1 disco":`${r.length} discos`;
  $("res").innerHTML=r.length?r.slice(0,lim).map(d=>`<li><details ${d.id===openIdx?"open":""} id="d${d.id}"><summary>
   <div class="rk">${d.rank}<small>consenso</small></div>
   <div><div class="al">${esc(d.t)}</div><div class="ar">${esc(d.a)}</div>
-   <div class="meta">${d.d?(d.v?fdate(d.d):`<span class="nv">${fdate(d.d)}</span>`):`<span class="nv">Fecha sin verificar</span>`}${d.l?" · "+esc(d.l):""}${d.c?" · "+esc(pais(d.c)):""}${S.med?" · "+esc(srcPos(d)):""}</div>
+   <div class="meta">${d.d?(d.v?fdate(d.d):`<span class="nv">${fdate(d.d)}</span>`):`<span class="nv">Fecha sin verificar</span>`}${d.l?" · "+esc(d.l):""}${d.c?" · "+esc(pais(d.c)):""}${d.sc!=null?` · AOTY <b>${d.sc}</b>${d.rv?` (${d.rv} reseñas)`:""}`:""}${S.med?" · "+esc(srcPos(d)):""}</div>
    <div class="gs">${d.g.map(g=>`<span class="tag" data-g="${esc(g)}">${esc(g)}</span>`).join("")}</div></div>
   <div class="pts"><b>${d.pts.toFixed(1)}</b>${d.ap.length} ${d.ap.length===1?"lista":"listas"}</div>
  </summary><div class="ap"><ul>${d.ap.map(([s,p])=>`<li><button type="button" data-src="${s}">${esc(FI[s].n)} ${p?`<b>#${p}</b>`:"<b>s/p</b>"}</button></li>`).join("")}</ul>
@@ -286,6 +322,25 @@ $("res").addEventListener("click",e=>{
  sync();up();$("q").scrollIntoView({behavior:"smooth",block:"center"});
 });
 sync();render();
+
+// lo más valorado por estilo (Album of the Year)
+let ae=0;
+const arow=r=>{const d=DK[nk(r.a,r.t)];const few=r.r!=null&&r.r<5;
+ const info=[r.r!=null?`${r.r.toLocaleString("es-ES")} ${r.r===1?"reseña":"reseñas"}${few?" (pocas)":""}`:"",r.p?`puesto ${r.p} en AOTY`:"",r.x||""].filter(Boolean).join(" · ");
+ return `<li><span class="sc${r.sc==null?" na":r.sc>=85&&!few?" hi":""}">${r.sc??"s/n"}</span><div><b>${esc(r.t)}</b>${esc(r.a)}${info?`<small>${esc(info)}</small>`:""}</div>${d?`<button type="button" data-open="${d.id}">En ${d.ap.length} ${d.ap.length===1?"lista":"listas"}</button>`:""}</li>`};
+const rw=r=>r.sc==null?-1:r.r!=null&&r.r<5?r.sc-100:r.sc;
+const asort=l=>[...l].sort((x,y)=>rw(y)-rw(x)||(x.p??99)-(y.p??99));
+function renderA(){
+ const e=A[ae];if(!e)return;
+ $("aest").innerHTML=A.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ae}">${esc(x.e)}</button>`).join("");
+ $("acr").innerHTML=e.c.length?asort(e.c).map(arow).join(""):`<li class="none">Sin datos de la crítica.</li>`;
+ $("aus").innerHTML=e.us.length?asort(e.us).map(arow).join(""):`<li class="none">Sin datos de usuarios en lo consultado.</li>`;
+ $("anote").innerHTML=`${e.x?esc(e.x)+" ":""}s/n: AOTY lo sitúa en la página pero el extracto no mostraba la nota. <a href="${esc(e.u)}" target="_blank" rel="noopener">Ver crítica en AOTY</a>${e.uu?` · <a href="${esc(e.uu)}" target="_blank" rel="noopener">Ver usuarios</a>`:""}`;
+}
+if(A.length){renderA();
+ $("aest").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;ae=+b.dataset.i;renderA()});
+ document.querySelector(".acols").addEventListener("click",e=>{const b=e.target.closest("button[data-open]");if(b)openId(+b.dataset.open)});
+}else document.querySelector(".aoty").hidden=true;
 }
 </script>
 </body>
