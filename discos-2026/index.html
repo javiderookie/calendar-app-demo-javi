@@ -157,9 +157,9 @@ td.n{text-align:right;white-space:nowrap}
 
 <section class="band" aria-label="Método">
  <div class="wrap how">
-  <div><h3>De dónde salen los datos</h3><p>Listas publicadas entre noviembre y el 11 de diciembre de 2026, leídas en las webs de los medios y en sus copias en agregadores (yearendlists.com, OndaRock, Album of the Year). Varias listas solo se han podido leer en parte: aquí está lo confirmado, no la lista entera.</p></div>
+  <div><h3>De dónde salen los datos</h3><p>Listas publicadas entre noviembre y el 11 de diciembre de 2026, leídas en las webs de los medios y en sus copias en agregadores (yearendlists.com, OndaRock, Album of the Year). También entran rankings personales de creadores de YouTube, marcados como «Influencer»: cuentan en la puntuación igual que un medio. Varias listas solo se han podido leer en parte: aquí está lo confirmado, no la lista entera.</p></div>
   <div><h3>Fechas de publicación</h3><p>Las fechas marcadas como verificadas salen de sellos, tiendas o reseñas. Si una fuente daba otra fecha, se indica en la ficha. Las demás aparecen como «fecha sin verificar», sin inventar un día.</p></div>
-  <div><h3>Lo que falta</h3><p>Aún no estaban publicadas o en abierto las listas anuales de Rockdelux, Jenesaispop (Anuario), Muzikalia, Efe Eme, The Guardian, NME, Clash ni Under the Radar. Algunos discos citados sin título (Rolling Stones, Jack White, Mastodon…) no se incluyen.</p></div>
+  <div><h3>Lo que falta</h3><p>Aún no estaban publicadas o en abierto las listas anuales de Rockdelux, Jenesaispop (Anuario), Muzikalia, Efe Eme, The Guardian, NME (anunciada para el 18 de diciembre), Clash, DIY, Under the Radar, OndaRock ni Rolling Stone Australia. Entre los creadores, Anthony Fantano (The Needle Drop) suele publicar su top 50 a finales de diciembre. Algunos discos citados sin título (Rolling Stones, Jack White, Mastodon, Panda Bear & Sonic Boom…) no se incluyen.</p></div>
  </div>
 </section>
 
@@ -211,8 +211,8 @@ $("bars").addEventListener("click",e=>{const li=e.target.closest("li");if(li)ope
 $("bars").addEventListener("keydown",e=>{const li=e.target.closest("li");if(li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openId(+li.dataset.id)}});
 
 // selector de medio
-const grp={};F.forEach(f=>{const k=f.m==="ES"?"Medios españoles":f.k==="Latino"||f.m==="AR"||f.m==="MX"?"Latinoamérica y latinos":"Medios internacionales";(grp[k]=grp[k]||[]).push(f)});
-$("med").innerHTML=`<option value="">Todos los medios</option>`+["Medios españoles","Latinoamérica y latinos","Medios internacionales"].map(k=>`<optgroup label="${k}">${grp[k].map(f=>`<option value="${f.id}">${esc(f.n)}</option>`).join("")}</optgroup>`).join("");
+const grp={};F.forEach(f=>{const k=f.k==="Influencer"?"Influencers y creadores":f.m==="ES"?"Medios españoles":f.k==="Latino"||f.m==="AR"||f.m==="MX"?"Latinoamérica y latinos":"Medios internacionales";(grp[k]=grp[k]||[]).push(f)});
+$("med").innerHTML=`<option value="">Todos los medios</option>`+["Medios españoles","Latinoamérica y latinos","Medios internacionales","Influencers y creadores"].filter(k=>grp[k]).map(k=>`<optgroup label="${k}">${grp[k].map(f=>`<option value="${f.id}">${esc(f.n)}</option>`).join("")}</optgroup>`).join("");
 
 // tabla de fuentes
 $("srcb").innerHTML=[...F].sort((a,b)=>(a.m==="ES"?0:1)-(b.m==="ES"?0:1)||a.n.localeCompare(b.n,"es")).map(f=>{
