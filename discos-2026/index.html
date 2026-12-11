@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discos de 2026</title>
+<meta name="claude:search" content="Buscador de los mejores discos de 2026 según las listas de fin de año de medios españoles, latinoamericanos e internacionales. Se filtra por artista, estilo, ámbito, medio y fecha de publicación, con un ranking de consenso entre listas. Fondo rojo de tienda de discos, barras blancas del top 10 y fichas de disco desplegables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#141011);--ink:light-dark(#161414,#f2ede8);--mute:light-dark(#5c5552,#b3aaa4);
+ --red:light-dark(#e1392a,#b52c20);--on:#fff;--blue:light-dark(#1f3fae,#8ea6ff);--sun:#ffd23f;
+ --line:light-dark(#e6e0dc,#332b29);--card:light-dark(#faf7f5,#1d1718);--chip:light-dark(#f1ece9,#2a2223)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--red);color:var(--on)}
+.top a{color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:start}
+h1{font-size:clamp(38px,6vw,64px)}
+.lead{font-size:17px;max-width:46ch;margin:14px 0 22px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0}
+.figs div{border-top:2px solid rgba(255,255,255,.55);padding-top:8px}
+.figs dt{font-size:14px;opacity:.9}
+.figs dd{margin:0;font:28px/1.1 "Archivo Black",sans-serif}
+.figs dd small{display:block;font:600 14px/1.3 Archivo,sans-serif;margin-top:4px}
+.top h2{font-size:22px;margin-bottom:12px}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:end;cursor:pointer}
+.bars b{font:16px "Archivo Black",sans-serif;text-align:right}
+.bar{display:block}
+.bar span{display:block;font-size:15px;line-height:1.3}
+.bar span em{font-style:normal;opacity:.85}
+.bar i{display:block;height:12px;background:#fff;border-radius:2px;margin-top:4px}
+.bars li:hover .bar i,.bars li:focus-visible .bar i{background:var(--sun)}
+.note{font-size:14px;opacity:.92;margin-top:12px}
+.tool{border-bottom:1px solid var(--line)}
+.ctrl{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=search],input[type=date],select{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,.bars li:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips button,.tag{border:0;border-radius:999px;background:var(--chip);padding:8px 13px;min-height:40px;cursor:pointer;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips button small{opacity:.7;margin-left:4px}
+.dates{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px;align-items:end}
+.months{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:118px}
+.months button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;border:0;background:none;padding:0;cursor:pointer;min-height:44px}
+.months i{display:block;background:var(--red);border-radius:3px 3px 0 0;min-height:3px}
+.months button[aria-pressed=true] i{background:var(--blue)}
+.months span{font-size:13px;color:var(--mute);text-align:center;line-height:1.2;padding-top:3px}
+.months b{font-size:13px;text-align:center;font-weight:700}
+.row2{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:16px}
+.row2 label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-weight:400;min-height:44px}
+.row2 input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.count{font:20px "Archivo Black",sans-serif;margin-right:auto}
+.clear{border:2px solid var(--ink);background:none;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.res details{background:var(--card);border-radius:10px;border:1px solid var(--line)}
+.res summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;padding:14px 16px;cursor:pointer;align-items:start}
+.res summary::-webkit-details-marker{display:none}
+.rk{font:22px/1 "Archivo Black",sans-serif;color:var(--red);text-align:right;padding-top:2px}
+.rk small{display:block;font:600 12px Archivo,sans-serif;color:var(--mute);margin-top:4px}
+.al{font:19px/1.15 "Archivo Black",sans-serif}
+.ar{font-size:17px;font-weight:700;margin-top:3px}
+.meta{font-size:15px;color:var(--mute);margin-top:4px}
+.meta .nv{font-style:italic}
+.gs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{min-height:32px;padding:4px 11px;font-size:14px}
+.pts{text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.pts b{display:block;font:20px "Archivo Black",sans-serif;color:var(--ink)}
+.ap{padding:0 16px 16px 82px}
+.ap ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.ap li button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer;font-size:14px}
+.ap li button b{color:var(--red)}
+.ap p{margin:10px 0 0;font-size:15px}
+.more{display:block;margin:16px auto 0;border:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 22px;min-height:44px;font-weight:700;cursor:pointer}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border-radius:10px}
+.src{background:var(--card)}
+.src h2,.how h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.src button{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;padding:0;font-size:15px;text-align:left}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.how h3{font-size:19px;margin-bottom:6px}
+.how p{margin:0;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctrl>div:first-child{grid-column:1/-1}.dates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dates>div:first-child{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.res summary{grid-template-columns:40px minmax(0,1fr)}.pts{grid-column:2;text-align:left}.pts b{display:inline;margin-right:6px}.ap{padding-left:16px}.months{height:100px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.months i{transition:height .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap hero">
+  <div>
+   <h1 id="h1">Discos de 2026</h1>
+   <p class="lead" id="lead">Lo que eligen las listas de fin de año de la prensa musical española, latinoamericana e internacional, en un solo buscador.</p>
+   <dl class="figs" id="figs"></dl>
+  </div>
+  <div>
+   <h2>Top 10 de consenso entre listas</h2>
+   <ol class="bars" id="bars"></ol>
+   <p class="note">Puntos: 1 por aparecer en una lista + hasta 1 más según el puesto. Pulsa un disco para ver su ficha.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band tool" aria-label="Buscador">
+ <div class="wrap">
+  <div class="ctrl">
+   <div><label for="q">Artista, disco o sello</label><input type="search" id="q" placeholder="Ej.: Herlop, Lost Weekend, 4AD" autocomplete="off"></div>
+   <div><label for="amb">Ámbito</label><select id="amb"><option value="">Todos</option><option>España</option><option>Latinoamérica</option><option>Internacional</option></select></div>
+   <div><label for="med">Medio</label><select id="med"></select></div>
+   <div><label for="ord">Ordenar por</label><select id="ord"><option value="pts">Consenso</option><option value="n">Nº de listas</option><option value="fa">Fecha (antiguos primero)</option><option value="fd">Fecha (recientes primero)</option><option value="az">Artista A–Z</option></select></div>
+  </div>
+  <div class="chips" id="gen" role="group" aria-label="Estilos"></div>
+  <div class="dates">
+   <div><label id="ml">Mes de publicación</label><div class="months" id="months" role="group" aria-labelledby="ml"></div></div>
+   <div><label for="d1">Desde</label><input type="date" id="d1" min="2025-10-01" max="2026-12-31"></div>
+   <div><label for="d2">Hasta</label><input type="date" id="d2" min="2025-10-01" max="2026-12-31"></div>
+  </div>
+  <div class="row2">
+   <span class="count" id="count" aria-live="polite"></span>
+   <label><input type="checkbox" id="ver"> Solo fechas verificadas</label>
+   <button class="clear" id="clear" type="button">Limpiar filtros</button>
+  </div>
+ </div>
+</section>
+
+<main class="band">
+ <div class="wrap">
+  <ol class="res" id="res"></ol>
+  <button class="more" id="more" type="button" hidden>Ver más discos</button>
+ </div>
+</main>
+
+<section class="band src" aria-labelledby="sh">
+ <div class="wrap">
+  <h2 id="sh">Las listas analizadas</h2>
+  <p id="srcnote">Pulsa un medio para ver sus discos en el buscador.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Medio</th><th>País</th><th>Tipo</th><th>Tamaño</th><th>Publicada</th><th>Discos aquí</th><th>Nº 1</th><th>Nota</th></tr></thead><tbody id="srcb"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" aria-label="Método">
+ <div class="wrap how">
+  <div><h3>De dónde salen los datos</h3><p>Listas publicadas entre noviembre y el 11 de diciembre de 2026, leídas en las webs de los medios y en sus copias en agregadores (yearendlists.com, OndaRock, Album of the Year). Varias listas solo se han podido leer en parte: aquí está lo confirmado, no la lista entera.</p></div>
+  <div><h3>Fechas de publicación</h3><p>Las fechas marcadas como verificadas salen de sellos, tiendas o reseñas. Si una fuente daba otra fecha, se indica en la ficha. Las demás aparecen como «fecha sin verificar», sin inventar un día.</p></div>
+  <div><h3>Lo que falta</h3><p>Aún no estaban publicadas o en abierto las listas anuales de Rockdelux, Jenesaispop (Anuario), Muzikalia, Efe Eme, The Guardian, NME, Clash ni Under the Radar. Algunos discos citados sin título (Rolling Stones, Jack White, Mastodon…) no se incluyen.</p></div>
+ </div>
+</section>
+
+<script src="data.js"></script>
+<script>
+{
+const F=window.FUENTES||[],D=window.DISCOS||[];
+const FI=Object.fromEntries(F.map(f=>[f.id,f]));
+const PAIS={US:"EE. UU.",UK:"Reino Unido",IE:"Irlanda",CA:"Canadá",FR:"Francia",ES:"España",AR:"Argentina",MX:"México",PR:"Puerto Rico",CO:"Colombia",CL:"Chile",BR:"Brasil",NZ:"Nueva Zelanda",DK:"Dinamarca",SE:"Suecia",AU:"Australia",DE:"Alemania",KR:"Corea del Sur",DZ:"Argelia",ML:"Malí"};
+const LAT=new Set(["AR","MX","PR","CO","CL","BR","PE","VE","UY","CU"]);
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const pais=c=>c?c.split(" / ").map(x=>PAIS[x]||x).join(" / "):"";
+const ambito=c=>{const f=(c||"").split(" / ")[0];return f==="ES"?"España":LAT.has(f)?"Latinoamérica":"Internacional"};
+const fdate=d=>{if(!d)return "";const [y,m,dd]=d.split("-");return dd?`${+dd} ${MES[+m-1]} ${y}`:`${MES[+m-1]} ${y}`};
+const fsrc=f=>f.f.length>7?fdate(f.f):f.f.length===7?fdate(f.f):"";
+
+D.forEach((d,i)=>{
+ d.id=i;d.amb=ambito(d.c);
+ d.pts=d.ap.reduce((s,[id,p])=>{const n=FI[id].s||50;return s+1+(p?Math.max(0,(n-p+1)/n):0)},0);
+ d.ap.sort((x,y)=>(x[1]??999)-(y[1]??999));
+ d.key=norm(`${d.a} ${d.t} ${d.l}`);
+ d.mk=d.d?(d.d.startsWith("2025")?"2025":d.d.slice(5,7)):"x";
+});
+const rank=[...D].sort((a,b)=>b.pts-a.pts||b.ap.length-a.ap.length);
+rank.forEach((d,i)=>d.rank=i+1);
+
+const GEN=[...new Set(D.flatMap(d=>d.g))].sort((a,b)=>a.localeCompare(b,"es"));
+const S={q:"",amb:"",med:"",ord:"pts",gen:[],mes:[],d1:"",d2:"",ver:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem("discos2026")||"{}"))}catch(e){}
+let lim=40;
+const $=id=>document.getElementById(id);
+
+// figuras de cabecera
+const nMed=new Set(F.map(f=>f.n.split(" · ")[0])).size;
+const top=rank[0];
+$("figs").innerHTML=[
+ ["Discos",D.length,"citados al menos una vez"],
+ ["Listas",F.length,`de ${nMed} medios`],
+ ["Nº 1 de consenso",esc(top.a),`${esc(top.t)} · ${top.ap.length} listas`],
+ ["Fechas verificadas",D.filter(d=>d.v).length,"el resto, sin día confirmado"]
+].map(([t,v,s])=>`<div><dt>${t}</dt><dd>${v}<small>${s}</small></dd></div>`).join("");
+
+const max=rank[0].pts;
+$("bars").innerHTML=rank.slice(0,10).map(d=>{const w=d.pts/max*100;return `<li tabindex="0" data-id="${d.id}"><b>${d.rank}</b><div class="bar"><span>${esc(d.a)} — <em>${esc(d.t)}</em> · ${d.ap.length} listas · ${d.pts.toFixed(1)} pts</span><i style="width:${w}%"></i></div></li>`}).join("");
+const openId=id=>{Object.assign(S,{q:"",amb:"",med:"",gen:[],mes:[],d1:"",d2:"",ver:false,ord:"pts"});sync();lim=Math.max(40,D[id].rank+5);render(id)};
+$("bars").addEventListener("click",e=>{const li=e.target.closest("li");if(li)openId(+li.dataset.id)});
+$("bars").addEventListener("keydown",e=>{const li=e.target.closest("li");if(li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openId(+li.dataset.id)}});
+
+// selector de medio
+const grp={};F.forEach(f=>{const k=f.m==="ES"?"Medios españoles":f.k==="Latino"||f.m==="AR"||f.m==="MX"?"Latinoamérica y latinos":"Medios internacionales";(grp[k]=grp[k]||[]).push(f)});
+$("med").innerHTML=`<option value="">Todos los medios</option>`+["Medios españoles","Latinoamérica y latinos","Medios internacionales"].map(k=>`<optgroup label="${k}">${grp[k].map(f=>`<option value="${f.id}">${esc(f.n)}</option>`).join("")}</optgroup>`).join("");
+
+// tabla de fuentes
+$("srcb").innerHTML=[...F].sort((a,b)=>(a.m==="ES"?0:1)-(b.m==="ES"?0:1)||a.n.localeCompare(b.n,"es")).map(f=>{
+ const ds=D.filter(d=>d.ap.some(x=>x[0]===f.id));
+ const one=ds.find(d=>d.ap.some(x=>x[0]===f.id&&x[1]===1));
+ return `<tr><td><button type="button" data-src="${f.id}">${esc(f.n)}</button></td><td>${esc(pais(f.m))}</td><td>${esc(f.k)}</td><td class="n">${f.s?f.s:"—"}</td><td>${esc(fsrc(f))}</td><td class="n">${ds.length}</td><td>${one?esc(one.a)+" — "+esc(one.t):""}</td><td>${esc(f.x||"")} <a href="${esc(f.u)}" target="_blank" rel="noopener">Ver lista</a></td></tr>`}).join("");
+$("srcb").addEventListener("click",e=>{const b=e.target.closest("button[data-src]");if(!b)return;S.med=b.dataset.src;S.ord="pts";sync();lim=40;render();$("q").scrollIntoView({behavior:"smooth",block:"center"})});
+
+function pass(d,skipMes){
+ if(S.q&&!norm(S.q).split(/\s+/).every(w=>d.key.includes(w)))return false;
+ if(S.amb&&d.amb!==S.amb)return false;
+ if(S.med&&!d.ap.some(x=>x[0]===S.med))return false;
+ if(S.gen.length&&!S.gen.every(g=>d.g.includes(g)))return false;
+ if(S.ver&&!d.v)return false;
+ if(S.d1||S.d2){if(!d.d||d.d.length<10)return false;if(S.d1&&d.d<S.d1)return false;if(S.d2&&d.d>S.d2)return false}
+ if(!skipMes&&S.mes.length&&!S.mes.includes(d.mk))return false;
+ return true;
+}
+function sync(){
+ $("q").value=S.q;$("amb").value=S.amb;$("med").value=S.med;$("ord").value=S.ord;$("d1").value=S.d1;$("d2").value=S.d2;$("ver").checked=S.ver;
+}
+function save(){try{localStorage.setItem("discos2026",JSON.stringify(S))}catch(e){}}
+function srcPos(d){if(!S.med)return "";const x=d.ap.find(x=>x[0]===S.med);return x&&x[1]?`#${x[1]} en ${FI[S.med].n}`:`en ${FI[S.med].n}`}
+
+function render(openIdx){
+ save();
+ const base=D.filter(d=>pass(d,true));
+ // estilos
+ $("gen").innerHTML=GEN.map(g=>{const n=base.filter(d=>d.g.includes(g)&&(!S.mes.length||S.mes.includes(d.mk))).length;return `<button type="button" data-g="${esc(g)}" aria-pressed="${S.gen.includes(g)}">${esc(g)}<small>${n}</small></button>`}).join("");
+ // meses
+ const keys=[["2025","2025"],...MES.map((m,i)=>[String(i+1).padStart(2,"0"),m]),["x","sin fecha"]];
+ const cnt=Object.fromEntries(keys.map(([k])=>[k,base.filter(d=>d.mk===k).length]));
+ const mx=Math.max(1,...Object.values(cnt));
+ $("months").innerHTML=keys.map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${S.mes.includes(k)}" aria-label="${l}: ${cnt[k]} discos"><b>${cnt[k]||""}</b><i style="height:${cnt[k]/mx*70}%"></i><span>${l}</span></button>`).join("");
+ // resultados
+ let r=base.filter(d=>!S.mes.length||S.mes.includes(d.mk));
+ const by={pts:(a,b)=>b.pts-a.pts,n:(a,b)=>b.ap.length-a.ap.length||b.pts-a.pts,fa:(a,b)=>(a.d||"9")<(b.d||"9")?-1:(a.d||"9")>(b.d||"9")?1:b.pts-a.pts,fd:(a,b)=>(b.d||"0")<(a.d||"0")?-1:(b.d||"0")>(a.d||"0")?1:b.pts-a.pts,az:(a,b)=>a.a.localeCompare(b.a,"es")};
+ if(S.med&&S.ord==="pts"){const p=d=>(d.ap.find(x=>x[0]===S.med)[1])??999;r.sort((a,b)=>p(a)-p(b)||b.pts-a.pts)}else r.sort(by[S.ord]);
+ $("count").textContent=r.length===1?"1 disco":`${r.length} discos`;
+ $("res").innerHTML=r.length?r.slice(0,lim).map(d=>`<li><details ${d.id===openIdx?"open":""} id="d${d.id}"><summary>
+  <div class="rk">${d.rank}<small>consenso</small></div>
+  <div><div class="al">${esc(d.t)}</div><div class="ar">${esc(d.a)}</div>
+   <div class="meta">${d.d?(d.v?fdate(d.d):`<span class="nv">${fdate(d.d)}</span>`):`<span class="nv">Fecha sin verificar</span>`}${d.l?" · "+esc(d.l):""}${d.c?" · "+esc(pais(d.c)):""}${S.med?" · "+esc(srcPos(d)):""}</div>
+   <div class="gs">${d.g.map(g=>`<span class="tag" data-g="${esc(g)}">${esc(g)}</span>`).join("")}</div></div>
+  <div class="pts"><b>${d.pts.toFixed(1)}</b>${d.ap.length} ${d.ap.length===1?"lista":"listas"}</div>
+ </summary><div class="ap"><ul>${d.ap.map(([s,p])=>`<li><button type="button" data-src="${s}">${esc(FI[s].n)} ${p?`<b>#${p}</b>`:"<b>s/p</b>"}</button></li>`).join("")}</ul>
+ ${d.n?`<p>${esc(d.n)}</p>`:""}<p><button type="button" class="tag" data-art="${esc(d.a)}">Más de ${esc(d.a)}</button></p></div></details></li>`).join(""):`<li class="empty">Ningún disco cumple estos filtros. Prueba a quitar alguno.</li>`;
+ $("more").hidden=r.length<=lim;
+ $("more").textContent=`Ver más discos (${r.length-lim} restantes)`;
+ if(openIdx!=null){const el=$("d"+openIdx);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
+}
+
+const up=()=>{lim=40;render()};
+$("q").addEventListener("input",e=>{S.q=e.target.value;up()});
+$("amb").addEventListener("change",e=>{S.amb=e.target.value;up()});
+$("med").addEventListener("change",e=>{S.med=e.target.value;up()});
+$("ord").addEventListener("change",e=>{S.ord=e.target.value;up()});
+$("d1").addEventListener("change",e=>{S.d1=e.target.value;up()});
+$("d2").addEventListener("change",e=>{S.d2=e.target.value;up()});
+$("ver").addEventListener("change",e=>{S.ver=e.target.checked;up()});
+$("clear").addEventListener("click",()=>{Object.assign(S,{q:"",amb:"",med:"",gen:[],mes:[],d1:"",d2:"",ver:false,ord:"pts"});sync();up()});
+$("gen").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g;S.gen=S.gen.includes(g)?S.gen.filter(x=>x!==g):[...S.gen,g];up()});
+$("months").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m;S.mes=S.mes.includes(m)?S.mes.filter(x=>x!==m):[...S.mes,m];up()});
+$("more").addEventListener("click",()=>{lim+=40;render()});
+$("res").addEventListener("click",e=>{
+ const t=e.target.closest("[data-g],[data-src],[data-art]");if(!t)return;
+ e.preventDefault();
+ if(t.dataset.g){if(!S.gen.includes(t.dataset.g))S.gen=[...S.gen,t.dataset.g]}
+ else if(t.dataset.src){S.med=t.dataset.src}
+ else if(t.dataset.art){Object.assign(S,{q:t.dataset.art,amb:"",med:"",gen:[],mes:[],d1:"",d2:"",ver:false})}
+ sync();up();$("q").scrollIntoView({behavior:"smooth",block:"center"});
+});
+sync();render();
+}
+</script>
+</body>
+</html>
