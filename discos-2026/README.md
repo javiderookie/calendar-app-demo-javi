@@ -1,6 +1,6 @@
 # Discos de 2026
 
-Buscador de los discos que aparecen en 63 listas de fin de año de 2026 (53 medios, premios y creadores): españolas (incluidos los finalistas del Premio Ruido), latinoamericanas, internacionales, rankings de influencers de YouTube («Influencer») y notas de usuarios de Rate Your Music («Comunidad»).
+Buscador de los discos que aparecen en 80 listas de fin de año de 2026 (recopiladas entre el 11 y el 19 de diciembre): españolas (incluidos los finalistas del Premio Ruido), latinoamericanas, internacionales, rankings de influencers de YouTube («Influencer») y notas de usuarios de Rate Your Music («Comunidad»).
 Filtra por artista/disco/sello, estilo, ámbito (España, Latinoamérica, Internacional), medio y fecha de publicación (mes o rango de días), y ordena por consenso, nº de listas, fecha o artista.
 
 - `index.html`: la app (HTML + JS sin dependencias, sin build). Ábrela directamente en el navegador.

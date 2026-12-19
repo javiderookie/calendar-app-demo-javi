@@ -10,7 +10,7 @@ window.AOTY = [
  {e:"Rock",g:"Rock",u:"https://www.albumoftheyear.org/genre/7-rock/2026/",
   c:[{a:"PISS",t:"you made me / skin on linen",sc:89,r:19,p:1},{a:"Neurosis",t:"An Undying Love for a Burning World",sc:89,r:10,p:2}],us:[]},
  {e:"Indie rock",g:"Indie rock",u:"https://www.albumoftheyear.org/genre/1-indie-rock/2026/",uu:"https://www.albumoftheyear.org/ratings/user-highest-rated/2026/indie-rock/",
-  c:[{a:"The Twilight Sad",t:"IT'S THE LONG GOODBYE",sc:86,r:14,p:1},{a:"Wax Head",t:"GNAT",sc:90,r:4,p:null},{a:"Various Artists",t:"HELP(2)",sc:85,r:null,p:null},{a:"Westside Cowboy",t:"It Goes On",sc:84,r:null,p:null}],
+  c:[{a:"The Twilight Sad",t:"IT'S THE LONG GOODBYE",sc:86,r:14,p:1},{a:"Wax Head",t:"GNAT",sc:90,r:4,p:null},{a:"Varios artistas",t:"HELP(2)",sc:85,r:null,p:null},{a:"Westside Cowboy",t:"It Goes On",sc:84,r:null,p:null}],
   us:[{a:"Trooper Salute",t:"友達がいました [Tomodachi ga imashita]",sc:84,r:null,p:1},{a:"Portraits Of Tracy",t:"Q: From Where Do Our Primal Instincts Originate?",sc:83,r:null,p:2},{a:"Genesis Owusu",t:"REDSTAR WU & THE WORLDWIDE SCOURGE",sc:81,r:null,p:null},{a:"drug bug",t:"Hell for a Basement",sc:81,r:null,p:null}]},
  {e:"Post-punk",g:"Post-punk",u:"https://www.albumoftheyear.org/genre/23-post-punk/2026/",
   c:[{a:"The Twilight Sad",t:"IT'S THE LONG GOODBYE",sc:86,r:14,p:1},{a:"Protomartyr",t:"Hotel Usona",sc:null,r:null,p:2},{a:"Interpol",t:"This Mirror Weighs a Ton",sc:null,r:null,p:null}],us:[]},
